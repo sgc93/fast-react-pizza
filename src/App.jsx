@@ -1,6 +1,39 @@
-import React from "react";
+import { RouterProvider, createBrowserRouter } from "react-router-dom";
+import Cart from "./features/cart/Cart";
+import Menu from "./features/menu/Menu";
+import CreateOrder from "./features/order/CreateOrder";
+import Order from "./features/order/Order";
 import "./index.css";
+import Error from "./ui/Error";
+import Home from "./ui/Home";
+
+const router = createBrowserRouter([
+	{
+		path: "/",
+		element: <Home />,
+	},
+	{
+		path: "*",
+		element: <Error />,
+	},
+	{
+		path: "/menu",
+		element: <Menu />,
+	},
+	{
+		path: "/order/new",
+		element: <CreateOrder />,
+	},
+	{
+		path: "/order/:orderId",
+		element: <Order />,
+	},
+	{
+		path: "/cart",
+		element: <Cart />,
+	},
+]);
 
 export default function App() {
-	return <div>fast-react-pizza</div>;
+	return <RouterProvider router={router} />;
 }
