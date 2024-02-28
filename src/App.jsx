@@ -17,7 +17,7 @@ const router = createBrowserRouter([
 				element: <Home />,
 			},
 			{
-				path: "*",
+				path: "/error",
 				element: <Error />,
 			},
 			{
