@@ -4,33 +4,39 @@ import Menu from "./features/menu/Menu";
 import CreateOrder from "./features/order/CreateOrder";
 import Order from "./features/order/Order";
 import "./index.css";
+import AppLayout from "./ui/AppLayout";
 import Error from "./ui/Error";
 import Home from "./ui/Home";
 
 const router = createBrowserRouter([
 	{
-		path: "/",
-		element: <Home />,
-	},
-	{
-		path: "*",
-		element: <Error />,
-	},
-	{
-		path: "/menu",
-		element: <Menu />,
-	},
-	{
-		path: "/order/new",
-		element: <CreateOrder />,
-	},
-	{
-		path: "/order/:orderId",
-		element: <Order />,
-	},
-	{
-		path: "/cart",
-		element: <Cart />,
+		element: <AppLayout />,
+		children: [
+			{
+				path: "/",
+				element: <Home />,
+			},
+			{
+				path: "*",
+				element: <Error />,
+			},
+			{
+				path: "/menu",
+				element: <Menu />,
+			},
+			{
+				path: "/order/new",
+				element: <CreateOrder />,
+			},
+			{
+				path: "/order/:orderId",
+				element: <Order />,
+			},
+			{
+				path: "/cart",
+				element: <Cart />,
+			},
+		],
 	},
 ]);
 
