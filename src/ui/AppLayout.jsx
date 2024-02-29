@@ -6,7 +6,6 @@ import Loading from "./Loaing";
 export default function AppLayout() {
 	const navigation = useNavigation();
 	const isLoading = navigation.state === "loading";
-	console.log(navigation);
 
 	return (
 		<div className="layout">

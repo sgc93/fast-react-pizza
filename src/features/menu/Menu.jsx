@@ -4,7 +4,6 @@ import MenuItem from "./MenuItem";
 
 function Menu() {
 	const menuList = useLoaderData();
-	console.log(menuList);
 	return (
 		<ul>
 			{menuList.map((pizza) => (
